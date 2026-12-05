@@ -1,25 +1,71 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using MVC_S2.Data;
+using MVC_S2.Interfaces;
 using MVC_S2.Models;
+using MVC_S2.ViewModels;
 
 namespace MVC_S2.Controllers;
 
-public class PlansController(GymDbContext context) : Controller
+public class PlansController(IPlanRepository planRepository) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-        // Keep the query as IQueryable while it is being built so SQL Server
-        // performs the filtering and sorting before data reaches the app.
-        IQueryable<Plan> plansQuery = context.Plans
-            .AsNoTracking()
-            .Where(plan => plan.IsActive)
-            .OrderBy(plan => plan.Price);
-
-        // Materialize once, after the complete query has been built.
-        List<Plan> plans = await plansQuery.ToListAsync();
-
+        List<Plan> plans = await planRepository.GetActiveAsync();
         return View(plans);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        if (id <= 0)
+        {
+            return NotFound();
+        }
+
+        Plan? plan = await planRepository.GetByIdAsync(id);
+        if (plan is null)
+        {
+            return NotFound();
+        }
+
+        ViewData["Title"] = "Edit Plan";
+        ViewBag.MaxDays = 365;
+
+        return View(new UpdatePlanViewModel
+        {
+            PlanName = plan.Name,
+            Description = plan.Description,
+            DurationDays = plan.DurationDays,
+            Price = plan.Price
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, UpdatePlanViewModel model)
+    {
+        ViewData["Title"] = "Edit Plan";
+        ViewBag.MaxDays = 365;
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        Plan? plan = await planRepository.GetByIdAsync(id);
+        if (plan is null)
+        {
+            return NotFound();
+        }
+
+        // Copy only fields that this form is allowed to change.
+        plan.Description = model.Description;
+        plan.DurationDays = model.DurationDays;
+        plan.Price = model.Price;
+
+        await planRepository.SaveChangesAsync();
+        TempData["SuccessMessage"] = "Plan updated successfully.";
+
+        return RedirectToAction(nameof(Index));
     }
 }

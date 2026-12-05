@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MVC_S2.Data;
+using MVC_S2.Interfaces;
+using MVC_S2.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<GymDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
 var app = builder.Build();
 

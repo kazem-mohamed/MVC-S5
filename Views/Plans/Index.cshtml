@@ -3,11 +3,16 @@
     ViewData["Title"] = "Plans";
 }
 
+@if (TempData["SuccessMessage"] is not null)
+{
+    <div class="alert alert-success" role="status">@TempData["SuccessMessage"]</div>
+}
+
 <div class="py-4">
     <div class="mb-4">
-        <p class="text-primary fw-semibold mb-1">Session 2 · ASP.NET Core MVC</p>
+        <p class="text-primary fw-semibold mb-1">Session 3 · ASP.NET Core MVC</p>
         <h1 class="display-6 fw-bold">Gym membership plans</h1>
-        <p class="lead text-muted">The controller loads active plans from SQL Server and Razor renders the result.</p>
+        <p class="lead text-muted">Plans are loaded through a repository and rendered with Razor.</p>
     </div>
 
     @if (Model.Count == 0)
@@ -29,6 +34,7 @@
                                 <span class="fs-4 fw-bold">@plan.Price.ToString("N0") EGP</span>
                                 <span class="text-muted">@plan.DurationDays days</span>
                             </div>
+                            <a class="btn btn-outline-primary mt-3" asp-action="Edit" asp-route-id="@plan.Id">Edit plan</a>
                         </div>
                     </article>
                 </div>

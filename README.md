@@ -1,12 +1,15 @@
-# MVC-S2 — Session 2 Demo
+# MVC-S3 — Session 3 Demo
 
-This repository contains only the Session 2 MVC demo:
+This repository extends the Session 2 MVC demo with the Session 3 topics:
 
 - Gym domain models and relationships.
 - `GymDbContext` with EF Core Fluent API configuration.
 - SQL Server dependency injection in `Program.cs`.
-- `PlansController.Index()` using `IQueryable` and one final `ToListAsync()`.
-- Razor `Index.cshtml`, `_Layout.cshtml`, `_ViewStart.cshtml`, and `_ViewImports.cshtml`.
+- Repository Pattern with `IPlanRepository` and `PlanRepository`.
+- Dependency Injection registration and constructor injection.
+- Plan Edit GET with `NotFound`, `ViewData`, and `ViewBag`.
+- Plan Edit POST with a ViewModel, validation, anti-forgery protection, and PRG.
+- `TempData` success message after redirect.
 
 ## Requirements
 
@@ -24,4 +27,4 @@ The app opens on `/Plans`. On first run, the demo creates the database and inser
 
 ## Scope
 
-CRUD controllers, memberships, authentication, dashboard analytics, and training-session screens are intentionally not implemented because they belong to later work, not Session 2.
+Members, memberships, authentication, dashboard analytics, and training-session screens are intentionally not implemented because they belong to later work, not Session 3.
