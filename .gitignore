@@ -1,0 +1,14 @@
+## Build output
+bin/
+obj/
+
+## Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+## Local database and secrets
+*.db
+*.sqlite
+appsettings.Local.json
