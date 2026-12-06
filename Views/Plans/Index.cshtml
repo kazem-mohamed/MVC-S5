@@ -1,4 +1,4 @@
-@model IReadOnlyList<Plan>
+@model IReadOnlyList<PlanViewModel>
 @{
     ViewData["Title"] = "Plans";
 }
@@ -10,31 +10,43 @@
 
 <div class="py-4">
     <div class="mb-4">
-        <p class="text-primary fw-semibold mb-1">Session 3 · ASP.NET Core MVC</p>
+        <p class="text-primary fw-semibold mb-1">Session 4 · Service Layer</p>
         <h1 class="display-6 fw-bold">Gym membership plans</h1>
-        <p class="lead text-muted">Plans are loaded through a repository and rendered with Razor.</p>
+        <p class="lead text-muted">Plans are loaded through a service and rendered with Razor.</p>
     </div>
 
     @if (Model.Count == 0)
     {
-        <div class="alert alert-info">No active plans were found.</div>
+        <div class="alert alert-info">No plans were found.</div>
     }
     else
     {
         <div class="row g-4">
-            @foreach (Plan plan in Model)
+            @foreach (PlanViewModel plan in Model)
             {
                 <div class="col-md-4">
                     <article class="card h-100 shadow-sm border-0">
                         <div class="card-body d-flex flex-column">
-                            <span class="badge text-bg-success align-self-start mb-3">Active</span>
+                            <span class="badge @(plan.IsActive ? "text-bg-success" : "text-bg-secondary") align-self-start mb-3">
+                                @(plan.IsActive ? "Active" : "Inactive")
+                            </span>
                             <h2 class="h4">@plan.Name</h2>
                             <p class="text-muted flex-grow-1">@plan.Description</p>
                             <div class="d-flex justify-content-between align-items-end border-top pt-3">
                                 <span class="fs-4 fw-bold">@plan.Price.ToString("N0") EGP</span>
                                 <span class="text-muted">@plan.DurationDays days</span>
                             </div>
-                            <a class="btn btn-outline-primary mt-3" asp-action="Edit" asp-route-id="@plan.Id">Edit plan</a>
+                            <div class="d-flex gap-2 mt-3">
+                                @if (plan.IsActive)
+                                {
+                                    <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@plan.Id">Edit</a>
+                                }
+                                <form asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post">
+                                    <button type="submit" class="btn @(plan.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                        @(plan.IsActive ? "Deactivate" : "Activate")
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </article>
                 </div>

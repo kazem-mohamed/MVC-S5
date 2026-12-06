@@ -1,0 +1,22 @@
+@model MemberDetailsViewModel
+@{
+    ViewData["Title"] = "Member Details";
+}
+
+<div class="py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div><p class="text-primary fw-semibold mb-1">Member Module</p><h1 class="display-6 fw-bold">@Model.Name</h1></div>
+        <div><a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a> <a class="btn btn-outline-secondary" asp-action="Index">Back</a></div>
+    </div>
+    <div class="card shadow-sm border-0"><div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@Model.Phone</dd>
+            <dt class="col-sm-3">Gender</dt><dd class="col-sm-9">@Model.Gender</dd>
+            <dt class="col-sm-3">Date of birth</dt><dd class="col-sm-9">@Model.DateOfBirth</dd>
+            <dt class="col-sm-3">Address</dt><dd class="col-sm-9">@Model.Address</dd>
+            <dt class="col-sm-3">Join date</dt><dd class="col-sm-9">@Model.JoinDate</dd>
+            <dt class="col-sm-3">Membership</dt><dd class="col-sm-9">@(Model.PlanName ?? "No membership") (@(Model.MembershipStatus ?? "-"))</dd>
+        </dl>
+    </div></div>
+</div>

@@ -10,7 +10,7 @@ public class Trainer
     public Gender Gender { get; set; }
     public Address Address { get; set; } = new();
     public DateTime HireDate { get; set; }
-    public string Speciality { get; set; } = string.Empty;
+    public Specialty Specialty { get; set; }
 
     public ICollection<TrainingSession> Sessions { get; set; } = new List<TrainingSession>();
 }

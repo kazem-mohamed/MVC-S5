@@ -7,6 +7,14 @@ namespace MVC_S2.Repositories;
 
 public class PlanRepository(GymDbContext context) : IPlanRepository
 {
+    public Task<List<Plan>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return context.Plans
+            .AsNoTracking()
+            .OrderBy(plan => plan.Price)
+            .ToListAsync(cancellationToken);
+    }
+
     public Task<List<Plan>> GetActiveAsync(CancellationToken cancellationToken = default)
     {
         return context.Plans

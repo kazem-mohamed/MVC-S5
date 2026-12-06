@@ -38,7 +38,10 @@ public class GymDbContext(DbContextOptions<GymDbContext> options) : DbContext(op
             entity.Property(trainer => trainer.Name).HasMaxLength(50).IsRequired();
             entity.Property(trainer => trainer.Email).HasMaxLength(100).IsRequired();
             entity.Property(trainer => trainer.Phone).HasMaxLength(11).IsRequired();
-            entity.Property(trainer => trainer.Speciality).HasMaxLength(100).IsRequired();
+            entity.Property(trainer => trainer.Specialty)
+                .HasConversion<string>()
+                .HasMaxLength(50)
+                .IsRequired();
             entity.Property(trainer => trainer.HireDate).HasDefaultValueSql("GETUTCDATE()");
             entity.HasIndex(trainer => trainer.Email).IsUnique();
             entity.HasIndex(trainer => trainer.Phone).IsUnique();
